@@ -48,29 +48,59 @@ export function InvitationExperience({
 
   const noButtonRef = useRef<HTMLButtonElement>(null);
   const dodgeContainerRef = useRef<HTMLDivElement>(null);
+  const lastDodgeAtRef = useRef<number>(0);
 
-  const handleContainerPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-      if (!noButtonRef.current || !dodgeContainerRef.current) return;
+  const triggerDodge = (clientX?: number, clientY?: number) => {
+    const now = Date.now();
+    if (now - lastDodgeAtRef.current < 90) return;
+    lastDodgeAtRef.current = now;
+
+    const containerWidth = dodgeContainerRef.current?.clientWidth ?? 320;
+    const maxX = Math.min(130, Math.max(64, Math.floor(containerWidth * 0.28)));
+    const maxY = 52;
+
+    let angle = Math.random() * Math.PI * 2;
+    if (
+      typeof clientX === "number" &&
+      typeof clientY === "number" &&
+      noButtonRef.current
+    ) {
       const rect = noButtonRef.current.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
-      const dx = e.clientX - cx;
-      const dy = e.clientY - cy;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-
-      if (dist < 100) {
-        // Escape in the opposite direction of cursor approach
-        const angle =
-          Math.atan2(-dy, -dx) + (Math.random() - 0.5) * 0.9;
-        const strength = 85 + Math.random() * 65;
-        const nx = Math.cos(angle) * strength;
-        const ny = Math.sin(angle) * strength;
-        setDodgeOffset({
-          x: Math.max(-130, Math.min(130, nx)),
-          y: Math.max(-55, Math.min(55, ny)),
-        });
-        setDodgeCount((prev) => prev + 1);
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+      if (Math.hypot(dx, dy) > 8) {
+        angle = Math.atan2(-dy, -dx) + (Math.random() - 0.5) * 0.9;
       }
+    }
+
+    const strength = 85 + Math.random() * 65;
+    let nextX = Math.max(-maxX, Math.min(maxX, Math.cos(angle) * strength));
+    let nextY = Math.max(-maxY, Math.min(maxY, Math.sin(angle) * strength));
+
+    setDodgeOffset((prev) => {
+      // Ensure visible jump on mobile taps even if clamped near edge
+      if (Math.hypot(nextX - prev.x, nextY - prev.y) < 55) {
+        nextX = prev.x >= 0 ? -maxX : maxX;
+        nextY = prev.y >= 0 ? -Math.round(maxY * 0.75) : Math.round(maxY * 0.75);
+      }
+      return { x: nextX, y: nextY };
+    });
+    setDodgeCount((prev) => prev + 1);
+  };
+
+  const handleContainerPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    if (!noButtonRef.current || !dodgeContainerRef.current) return;
+    const rect = noButtonRef.current.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+
+    if (dist < 100) {
+      triggerDodge(e.clientX, e.clientY);
+    }
   };
 
   const isOtherSpot = selectedSpotId === "other";
@@ -235,11 +265,17 @@ export function InvitationExperience({
                 <button
                   ref={noButtonRef}
                   type="button"
+                  onPointerDown={(e) => {
+                    if (e.pointerType !== "mouse") {
+                      triggerDodge(e.clientX, e.clientY);
+                    }
+                  }}
+                  onClick={(e) => triggerDodge(e.clientX, e.clientY)}
                   style={{
                     transform: `translate(${dodgeOffset.x}px, ${dodgeOffset.y}px) scale(${noScale})`,
                     transition: "transform 80ms linear",
                   }}
-                  className="inline-flex items-center rounded-full border border-stone-200 bg-white px-5 py-3 text-xs font-semibold text-stone-600 shadow-xs hover:border-rose-200"
+                  className="inline-flex touch-manipulation items-center rounded-full border border-stone-200 bg-white px-5 py-3 text-xs font-semibold text-stone-600 shadow-xs hover:border-rose-200"
                 >
                   {dodgeText}
                 </button>
