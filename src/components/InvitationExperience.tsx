@@ -72,10 +72,6 @@ export function InvitationExperience({
         setDodgeCount((prev) => prev + 1);
       }
   };
-  const [dodgeOffset, setDodgeOffset] = useState<DodgeOffset>({ x: 0, y: 0 });
-
-  const noButtonRef = useRef<HTMLButtonElement>(null);
-  const dodgeContainerRef = useRef<HTMLDivElement>(null);
 
   const isOtherSpot = selectedSpotId === "other";
   const matchedSpot = FOOD_SPOTS.find((s) => s.id === selectedSpotId);
