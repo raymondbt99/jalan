@@ -4,12 +4,10 @@ import {
   ArrowLeft,
   CalendarCheck,
   Check,
-  CheckCircle2,
   Copy,
   MapPin,
   MessageCircle,
   Navigation,
-  Send,
   UtensilsCrossed,
 } from "lucide-react";
 import { useState } from "react";
@@ -69,26 +67,7 @@ export function DatePassTicket({
   return (
     <section className="animate-pop-in mx-auto w-full max-w-xl py-4">
       <div className="mb-6 text-center">
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-semibold ${
-            waClicked
-              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-              : "border-amber-200 bg-amber-50 text-amber-800"
-          }`}
-        >
-          {waClicked ? (
-            <>
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              Konfirmasi WhatsApp Sudah Dibuka
-            </>
-          ) : (
-            <>
-              <Send className="h-3.5 w-3.5" />
-              Langkah Terakhir (Wajib): Kirim via WhatsApp
-            </>
-          )}
-        </span>
-        <h1 className="mt-3 font-serif text-4xl text-stone-900 sm:text-5xl">
+        <h1 className="font-serif text-4xl text-stone-900 sm:text-5xl">
           Tinggal satu klik lagi,{" "}
           <span className="italic text-rose-600">{to}</span>!
         </h1>
@@ -122,11 +101,11 @@ export function DatePassTicket({
           <div className="flex items-center gap-2">
             <CalendarCheck className="h-5 w-5" />
             <span className="text-xs font-bold tracking-[0.18em] uppercase">
-              Official Date Pass
+              Konfirmasi Jalan Bareng
             </span>
           </div>
           <span className="rounded-full bg-white/20 px-2.5 py-0.5 font-mono text-xs font-semibold backdrop-blur-sm">
-            #PDKT-GS
+            #MAKAN-GS
           </span>
         </div>
 

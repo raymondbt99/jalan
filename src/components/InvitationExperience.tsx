@@ -8,11 +8,10 @@ import {
   MailOpen,
   MapPin,
   Navigation,
-  SlidersHorizontal,
   Sparkles,
   UtensilsCrossed,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   DODGE_MESSAGES,
   FOOD_SPOTS,
@@ -21,7 +20,6 @@ import {
   TIME_SLOTS,
 } from "@/lib/date-options";
 import { DatePassTicket } from "./DatePassTicket";
-import { PersonalizeModal } from "./PersonalizeModal";
 import { SpotImage } from "./SpotImage";
 
 type Stage = "envelope" | "ask" | "plan" | "accepted";
@@ -31,31 +29,53 @@ interface DodgeOffset {
   y: number;
 }
 
-const DODGE_POSITIONS: DodgeOffset[] = [
-  { x: 64, y: -18 },
-  { x: -72, y: 20 },
-  { x: 52, y: 24 },
-  { x: -60, y: -22 },
-  { x: 78, y: 8 },
-  { x: -45, y: 16 },
-];
-
 export function InvitationExperience({
   initialData,
 }: {
   initialData: InvitationData;
 }) {
-  const [data, setData] = useState<InvitationData>(initialData);
+  const data = initialData;
   const [stage, setStage] = useState<Stage>("envelope");
   const [selectedSpotId, setSelectedSpotId] = useState<string>(FOOD_SPOTS[0].id);
   const [customSpotName, setCustomSpotName] = useState<string>("");
   const [selectedMeetupId, setSelectedMeetupId] = useState<string>(
-    MEETUP_OPTIONS[0].id
+    MEETUP_OPTIONS[1].id
   );
   const [selectedTimeId, setSelectedTimeId] = useState<string>(TIME_SLOTS[0].id);
   const [customNote, setCustomNote] = useState<string>("");
   const [dodgeCount, setDodgeCount] = useState<number>(0);
-  const [isPersonalizeOpen, setIsPersonalizeOpen] = useState<boolean>(false);
+  const [dodgeOffset, setDodgeOffset] = useState<DodgeOffset>({ x: 0, y: 0 });
+
+  const noButtonRef = useRef<HTMLButtonElement>(null);
+  const dodgeContainerRef = useRef<HTMLDivElement>(null);
+
+  const handleContainerPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+      if (!noButtonRef.current || !dodgeContainerRef.current) return;
+      const rect = noButtonRef.current.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist < 100) {
+        // Escape in the opposite direction of cursor approach
+        const angle =
+          Math.atan2(-dy, -dx) + (Math.random() - 0.5) * 0.9;
+        const strength = 85 + Math.random() * 65;
+        const nx = Math.cos(angle) * strength;
+        const ny = Math.sin(angle) * strength;
+        setDodgeOffset({
+          x: Math.max(-130, Math.min(130, nx)),
+          y: Math.max(-55, Math.min(55, ny)),
+        });
+        setDodgeCount((prev) => prev + 1);
+      }
+  };
+  const [dodgeOffset, setDodgeOffset] = useState<DodgeOffset>({ x: 0, y: 0 });
+
+  const noButtonRef = useRef<HTMLButtonElement>(null);
+  const dodgeContainerRef = useRef<HTMLDivElement>(null);
 
   const isOtherSpot = selectedSpotId === "other";
   const matchedSpot = FOOD_SPOTS.find((s) => s.id === selectedSpotId);
@@ -106,38 +126,13 @@ export function InvitationExperience({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function handleDodge() {
-    setDodgeCount((prev) => prev + 1);
-  }
-
   const dodgeText =
     DODGE_MESSAGES[Math.min(dodgeCount, DODGE_MESSAGES.length - 1)];
-  const currentOffset =
-    dodgeCount === 0
-      ? { x: 0, y: 0 }
-      : DODGE_POSITIONS[(dodgeCount - 1) % DODGE_POSITIONS.length];
   const yesScale = Math.min(1 + dodgeCount * 0.055, 1.28);
   const noScale = Math.max(1 - dodgeCount * 0.05, 0.78);
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-hidden">
-      {/* Top Floating Navbar */}
-      <header className="mx-auto flex w-full max-w-4xl items-center justify-between gap-2 px-4 pt-5 pb-2 sm:px-5">
-        <div className="inline-flex min-w-0 items-center gap-2 rounded-full border border-rose-200/80 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-stone-700 shadow-xs backdrop-blur-md">
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-rose-500" />
-          <span className="truncate">surat kecil untuk {data.to}</span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setIsPersonalizeOpen(true)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-stone-700 shadow-xs backdrop-blur-md transition hover:border-rose-300 hover:text-rose-600"
-        >
-          <SlidersHorizontal className="h-3.5 w-3.5" />
-          <span>Buat Link Sendiri</span>
-        </button>
-      </header>
-
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-5 py-8 sm:py-12">
         {stage === "envelope" && (
           <section className="animate-pop-in mx-auto w-full max-w-lg text-center">
@@ -226,7 +221,11 @@ export function InvitationExperience({
                 bisa langsung pilih tempat makan dan cara ketemuannya.
               </p>
 
-              <div className="relative mt-7 flex min-h-[112px] flex-wrap items-center justify-center gap-4 py-2">
+              <div
+                ref={dodgeContainerRef}
+                onPointerMove={handleContainerPointerMove}
+                className="relative mt-7 flex min-h-[140px] flex-wrap items-center justify-center gap-4 py-2"
+              >
                 <button
                   type="button"
                   onClick={handleSayYes}
@@ -238,13 +237,13 @@ export function InvitationExperience({
                 </button>
 
                 <button
+                  ref={noButtonRef}
                   type="button"
-                  onMouseEnter={handleDodge}
-                  onClick={handleDodge}
                   style={{
-                    transform: `translate(${currentOffset.x}px, ${currentOffset.y}px) scale(${noScale})`,
+                    transform: `translate(${dodgeOffset.x}px, ${dodgeOffset.y}px) scale(${noScale})`,
+                    transition: "transform 80ms linear",
                   }}
-                  className="inline-flex items-center rounded-full border border-stone-200 bg-white px-5 py-3 text-xs font-semibold text-stone-600 shadow-xs transition-all duration-200 hover:border-rose-200"
+                  className="inline-flex items-center rounded-full border border-stone-200 bg-white px-5 py-3 text-xs font-semibold text-stone-600 shadow-xs hover:border-rose-200"
                 >
                   {dodgeText}
                 </button>
@@ -549,15 +548,6 @@ export function InvitationExperience({
           />
         )}
       </main>
-
-      {isPersonalizeOpen && (
-        <PersonalizeModal
-          isOpen={isPersonalizeOpen}
-          onClose={() => setIsPersonalizeOpen(false)}
-          data={data}
-          onApply={(next) => setData(next)}
-        />
-      )}
     </div>
   );
 }
