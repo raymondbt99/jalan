@@ -65,7 +65,7 @@ export function PersonalizeModal({
       aria-modal="true"
       aria-labelledby="personalize-title"
     >
-      <div className="animate-pop-in relative w-full max-w-lg rounded-3xl border border-rose-200/80 bg-[#FFFDFB] p-6 shadow-2xl sm:p-7">
+      <div className="animate-pop-in relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-rose-200/80 bg-[#FFFDFB] p-5 shadow-2xl sm:p-7">
         <button
           type="button"
           onClick={onClose}
@@ -108,7 +108,7 @@ export function PersonalizeModal({
                 placeholder="Misal: Nadya"
                 value={draft.to}
                 onChange={(e) => setDraft({ ...draft, to: e.target.value })}
-                className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+                className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-base text-stone-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100 sm:text-sm"
               />
             </div>
 
@@ -126,7 +126,7 @@ export function PersonalizeModal({
                 placeholder="Misal: Raka"
                 value={draft.from}
                 onChange={(e) => setDraft({ ...draft, from: e.target.value })}
-                className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+                className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-base text-stone-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100 sm:text-sm"
               />
             </div>
           </div>
@@ -145,7 +145,7 @@ export function PersonalizeModal({
               placeholder="Tulis kalimat ajakan versimu..."
               value={draft.note}
               onChange={(e) => setDraft({ ...draft, note: e.target.value })}
-              className="w-full resize-none rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+              className="w-full resize-none rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-base text-stone-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100 sm:text-sm"
             />
           </div>
 

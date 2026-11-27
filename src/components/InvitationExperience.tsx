@@ -122,16 +122,16 @@ export function InvitationExperience({
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-hidden">
       {/* Top Floating Navbar */}
-      <header className="mx-auto flex w-full max-w-4xl items-center justify-between px-5 pt-5 pb-2">
-        <div className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-stone-700 shadow-xs backdrop-blur-md">
-          <Sparkles className="h-3.5 w-3.5 text-rose-500" />
-          <span>surat kecil untuk {data.to}</span>
+      <header className="mx-auto flex w-full max-w-4xl items-center justify-between gap-2 px-4 pt-5 pb-2 sm:px-5">
+        <div className="inline-flex min-w-0 items-center gap-2 rounded-full border border-rose-200/80 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-stone-700 shadow-xs backdrop-blur-md">
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-rose-500" />
+          <span className="truncate">surat kecil untuk {data.to}</span>
         </div>
 
         <button
           type="button"
           onClick={() => setIsPersonalizeOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-stone-700 shadow-xs backdrop-blur-md transition hover:border-rose-300 hover:text-rose-600"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-stone-700 shadow-xs backdrop-blur-md transition hover:border-rose-300 hover:text-rose-600"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
           <span>Buat Link Sendiri</span>
@@ -226,7 +226,7 @@ export function InvitationExperience({
                 bisa langsung pilih tempat makan dan cara ketemuannya.
               </p>
 
-              <div className="relative mt-7 flex min-h-[88px] flex-wrap items-center justify-center gap-4">
+              <div className="relative mt-7 flex min-h-[112px] flex-wrap items-center justify-center gap-4 py-2">
                 <button
                   type="button"
                   onClick={handleSayYes}
@@ -346,11 +346,11 @@ export function InvitationExperience({
                         </span>
                       </div>
 
-                      <div className="px-3.5 py-3">
-                        <h3 className="truncate text-xs font-bold tracking-wide text-stone-900 sm:text-sm">
+                      <div className="px-3 py-2.5 sm:px-3.5 sm:py-3">
+                        <h3 className="text-xs leading-snug font-bold tracking-wide text-stone-900 sm:text-sm">
                           {spot.title}
                         </h3>
-                        <p className="text-[11px] text-stone-500">
+                        <p className="mt-0.5 text-[11px] text-stone-500">
                           {spot.area}
                         </p>
                       </div>
@@ -404,7 +404,7 @@ export function InvitationExperience({
                       setCustomSpotName(e.target.value);
                     }}
                     placeholder="Tulis nama tempat makan pilihanmu..."
-                    className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+                    className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-base text-stone-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100 sm:text-sm"
                   />
                 </div>
               </div>
@@ -509,7 +509,7 @@ export function InvitationExperience({
                   value={customNote}
                   onChange={(e) => setCustomNote(e.target.value)}
                   placeholder="Misal: jam 5 sore ya, atau titik jemputnya di..."
-                  className="w-full rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm text-stone-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+                  className="w-full rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-base text-stone-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100 sm:text-sm"
                 />
               </div>
 

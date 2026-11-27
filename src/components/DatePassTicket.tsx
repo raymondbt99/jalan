@@ -229,10 +229,10 @@ export function DatePassTicket({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setWaClicked(true)}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-200/70 transition hover:bg-emerald-700"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3.5 text-center text-sm font-bold text-white shadow-md shadow-emerald-200/70 transition hover:bg-emerald-700"
           >
-            <MessageCircle className="h-5 w-5" />
-            Kirim Pesan WA ke {REQUIRED_WA_DISPLAY} (Wajib)
+            <MessageCircle className="h-5 w-5 shrink-0" />
+            <span>Kirim Pesan WA ke {REQUIRED_WA_DISPLAY} (Wajib)</span>
           </a>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
